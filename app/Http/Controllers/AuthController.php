@@ -22,7 +22,7 @@ class AuthController extends Controller
         // Regenerate session to prevent session fixation
         $request->session()->regenerate();
 
-        return redirect()->intended('/test');
+        return redirect()->intended('/');
     }
 
     public function register(Request $request)
@@ -43,6 +43,15 @@ class AuthController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
-        return redirect()->intended('/test');
+        return redirect()->intended('/');
+    }
+
+    public function logout() {
+        Auth::logout();
+
+        request()->session()->invalidate();
+        request()->session()->regenerateToken();
+
+        return redirect('/login');
     }
 }

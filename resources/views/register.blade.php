@@ -1,13 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
-<head></head>
+<head>
+    @vite(['resources/js/app.js', 'resources/css/login.css'])
+</head>
 <body>
-    <form method="POST" action="/register">
+    <form id="login-form" method="POST" action="/register">
         @csrf
-        <input name="email" type="email">
-        <input name="username">
-        <input name="password" type="password">
-        <input type="submit" value="Register">
+        <h1>REGISTER</h1>
+        <input class="input" name="email" type="email" placeholder="Email">
+        <input class="input" name="username" placeholder="Username">
+        <input class="input" name="password" type="password" placeholder="Password">
+        <input id="submit" type="submit" value="Register">
+        <a href="/login">
+            <p>Already have an account?</p>
+        </a>
     </form>
 </body>
 </html>

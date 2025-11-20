@@ -1,0 +1,27 @@
+body {
+    display: flex;
+    flex: 1;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+}
+
+#login-form {
+    display: flex;
+    flex-direction: column;
+    width: 80%;
+    max-width: 350px;
+    align-items: center;
+    background-color: red;
+}
+
+#login-form > .input {
+    margin-bottom: 5px;
+    height: 30px;
+    width: 90%;
+}
+
+#login-form > #submit {
+    height: 30px;
+    width: 50%;
+}
